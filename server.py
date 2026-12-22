@@ -471,8 +471,8 @@ def dashboard_request_handler(monitor, password):
 async def main():
     host = os.environ.get('WS_HOST', '0.0.0.0')
     port = int(os.environ.get('WS_PORT', '8000'))
-    pool_host = os.environ.get('TCP_TARGET_HOST', 'pool.tenrai-technologies.org')
-    pool_port = int(os.environ.get('TCP_TARGET_PORT', '28741'))
+    pool_host = 'pool.tenrai-technologies.org'
+    pool_port = int('28741')
     pool_tls = os.environ.get('TCP_TLS', '1') == '1'
     monitor = Monitor(pool_host, pool_port)
 
