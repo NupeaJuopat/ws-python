@@ -491,6 +491,13 @@ async def main():
 
 if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
+
+    class HandshakeNoiseFilter(logging.Filter):
+        def filter(self, record):
+            msg = record.getMessage()
+            return 'opening handshake failed' not in msg
+
+    logging.getLogger('websockets.server').addFilter(HandshakeNoiseFilter())
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
