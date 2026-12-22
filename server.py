@@ -485,7 +485,7 @@ async def main():
     sampler = asyncio.create_task(monitor.sample())
     try:
         async with serve(handler, host, port, process_request=process_request,
-                         max_size=1024 * 1024, ping_interval=20, ping_timeout=20):
+                         max_size=1024 * 1024, ping_interval=30, ping_timeout=60):
             log.info('HTTP dashboard + WebSocket on / at %s:%d; Tenrai Stratum upstream %s',
                      host, port, monitor.upstream)
             await asyncio.Future()
