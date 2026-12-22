@@ -239,7 +239,12 @@ async def gateway(ws, *, pool_host, pool_port, pool_tls, monitor):
         row['worker'] = worker
         row['status'] = 'connecting pool'
 
-        ssl_ctx = ssl.create_default_context() if pool_tls else None
+        if pool_tls:
+            ssl_ctx = ssl.create_default_context()
+            ssl_ctx.minimum_version = ssl.TLSVersion.TLSv1_3
+            ssl_ctx.set_alpn_protocols(['tenrai-mining/1'])
+        else:
+            ssl_ctx = None
         reader, writer = await asyncio.wait_for(
             asyncio.open_connection(pool_host, pool_port, ssl=ssl_ctx, limit=1024 * 1024),
             15,
@@ -466,9 +471,9 @@ def dashboard_request_handler(monitor, password):
 async def main():
     host = os.environ.get('WS_HOST', '0.0.0.0')
     port = int(os.environ.get('WS_PORT', '8000'))
-    pool_host = os.environ.get('TCP_TARGET_HOST', '127.0.0.1')
-    pool_port = int(os.environ.get('TCP_TARGET_PORT', '3333'))
-    pool_tls = os.environ.get('TCP_TLS', '0') == '1'
+    pool_host = os.environ.get('TCP_TARGET_HOST', 'pool.tenrai-technologies.org')
+    pool_port = int(os.environ.get('TCP_TARGET_PORT', '28741'))
+    pool_tls = os.environ.get('TCP_TLS', '1') == '1'
     monitor = Monitor(pool_host, pool_port)
 
     async def handler(ws):
